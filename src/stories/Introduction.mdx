@@ -1,0 +1,261 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Introduction" />
+
+# React UI Library
+
+A modern, accessible React component library built with TypeScript, Tailwind CSS v4, and best practices.
+
+## Welcome
+
+Welcome to the React UI Library documentation! This library provides a collection of reusable, well-tested components to help you build beautiful and functional user interfaces quickly.
+
+## Features
+
+- 🎨 **Modern Design**: Clean, professional components styled with Tailwind CSS v4
+- 🔒 **Type Safe**: Full TypeScript support with comprehensive type definitions
+- ♿ **Accessible**: Built with accessibility best practices (WCAG 2.1 AA)
+- 🧪 **Well Tested**: Comprehensive test coverage with Vitest and React Testing Library
+- 📦 **Tree Shakeable**: Optimized bundle size with ESM and CJS outputs
+- 📖 **Well Documented**: Complete documentation with examples and guidelines
+- 🎭 **Storybook**: Interactive component playground and documentation
+
+## Quick Start
+
+### Installation
+
+```bash
+npm install react-ui-library
+```
+
+### Basic Usage
+
+```tsx
+import { Button, Card, Page } from 'react-ui-library'
+import 'react-ui-library/dist/styles/global.css'
+
+function App() {
+  return (
+    <Page
+      title="My App"
+      onLogin={() => console.log('Login')}
+      onCreateAccount={() => console.log('Sign up')}
+    >
+      <Card
+        title="Welcome"
+        description="Get started with our component library"
+        variant="elevated"
+      >
+        <Button variant="primary">
+          Get Started
+        </Button>
+      </Card>
+    </Page>
+  )
+}
+```
+
+## Available Components
+
+### Layout Components
+- **[Page](/docs/components-page--docs)**: Full-page layout with header and content area
+- **[Header](/docs/components-header--docs)**: Navigation header with authentication
+
+### UI Components
+- **[Button](/docs/components-button--docs)**: Flexible button with multiple variants
+- **[Card](/docs/components-card--docs)**: Content container with optional title and description
+
+## Design System
+
+Explore our **[Color System](/docs/design-system-colors--docs)** to understand the color palette and usage guidelines.
+
+## Component Architecture
+
+All components follow these principles:
+
+1. **Composition**: Components can be nested and combined
+2. **Flexibility**: Props for customization without losing consistency
+3. **Accessibility**: ARIA attributes and semantic HTML
+4. **TypeScript**: Strongly typed props and exports
+5. **Styling**: Tailwind CSS utilities with customization options
+
+## TypeScript Support
+
+The library is written in TypeScript and exports all necessary types:
+
+```tsx
+import type { ButtonProps, CardProps, PageProps } from 'react-ui-library'
+
+// Use types for your custom components
+const MyButton: React.FC<ButtonProps> = (props) => {
+  return <Button {...props} />
+}
+```
+
+## Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+
+## Technology Stack
+
+- **React 19**: Latest React features with automatic JSX transform
+- **TypeScript 5**: Type safety and excellent developer experience
+- **Tailwind CSS v4**: Utility-first CSS with modern features
+- **Vite 7**: Fast build tool and dev server
+- **Vitest**: Fast unit testing framework
+- **Storybook 10**: Component development and documentation
+- **TSUP**: Efficient TypeScript library bundler
+
+## Development
+
+The library is built with modern tooling:
+
+- **Build**: TSUP for fast, optimized builds (ESM + CJS)
+- **Testing**: Vitest with React Testing Library
+- **Linting**: ESLint with TypeScript support
+- **Styling**: Tailwind CSS v4 with @theme directive
+- **Documentation**: Storybook with MDX support
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── Button/
+│   │   ├── Button.tsx
+│   │   ├── Button.test.tsx
+│   │   ├── Button.stories.tsx
+│   │   └── Button.mdx
+│   ├── Card/
+│   ├── Header/
+│   └── Page/
+├── styles/
+│   └── global.css
+├── stories/
+│   └── DesignSystem.mdx
+└── index.ts
+```
+
+## Contributing
+
+We welcome contributions! Here's how components are structured:
+
+1. **Component file** (`.tsx`): Main component logic
+2. **Test file** (`.test.tsx`): Unit tests with React Testing Library
+3. **Stories file** (`.stories.tsx`): Storybook stories
+4. **Documentation** (`.mdx`): MDX documentation page
+
+## Best Practices
+
+### Component Usage
+- Import only the components you need for optimal bundle size
+- Use TypeScript for better type checking and autocomplete
+- Follow accessibility guidelines when using components
+- Customize with Tailwind classes when needed
+
+### Styling
+- Use Tailwind utility classes for custom styling
+- Maintain consistency with the design system colors
+- Test color contrast for accessibility
+- Use semantic color names (primary, secondary, etc.)
+
+### Performance
+- Components are tree-shakeable
+- Lazy load heavy components when possible
+- Use production builds for deployment
+- Monitor bundle size with build tools
+
+## Examples
+
+### Dashboard Example
+
+```tsx
+import { Page, Card, Button } from 'react-ui-library'
+
+function Dashboard({ user, onLogout }) {
+  return (
+    <Page user={user} onLogout={onLogout}>
+      <div className="space-y-6">
+        <h1 className="text-3xl font-bold">Dashboard</h1>
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <Card title="Total Users" variant="elevated">
+            <p className="text-4xl font-bold">1,234</p>
+          </Card>
+          <Card title="Revenue" variant="elevated">
+            <p className="text-4xl font-bold">$12,345</p>
+          </Card>
+          <Card title="Growth" variant="elevated">
+            <p className="text-4xl font-bold">+23%</p>
+          </Card>
+        </div>
+      </div>
+    </Page>
+  )
+}
+```
+
+### Marketing Page Example
+
+```tsx
+import { Page, Card, Button } from 'react-ui-library'
+
+function Landing({ onLogin, onSignUp }) {
+  return (
+    <Page onLogin={onLogin} onCreateAccount={onSignUp}>
+      <div className="text-center space-y-12">
+        <section className="py-20">
+          <h1 className="text-6xl font-bold mb-6">
+            Build Amazing Apps
+          </h1>
+          <p className="text-xl text-gray-600 mb-8">
+            The UI library that makes development a breeze
+          </p>
+          <Button variant="primary" size="lg">
+            Get Started Free
+          </Button>
+        </section>
+        
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <Card title="Fast" variant="elevated">
+            <p>Lightning fast development with ready-to-use components</p>
+          </Card>
+          <Card title="Beautiful" variant="elevated">
+            <p>Gorgeous designs that work out of the box</p>
+          </Card>
+          <Card title="Accessible" variant="elevated">
+            <p>Built with accessibility as a top priority</p>
+          </Card>
+        </section>
+      </div>
+    </Page>
+  )
+}
+```
+
+## Resources
+
+- [GitHub Repository](https://github.com/yourusername/react-ui-library)
+- [NPM Package](https://npmjs.com/package/react-ui-library)
+- [Tailwind CSS Documentation](https://tailwindcss.com)
+- [React Documentation](https://react.dev)
+
+## Support
+
+Need help? Here are some resources:
+
+- 📖 Browse the component documentation
+- 💬 Open an issue on GitHub
+- 🐛 Report bugs with detailed reproduction steps
+- 💡 Suggest features and improvements
+
+## License
+
+MIT © 2025
+
+---
+
+Ready to explore? Start with the [Button component](/docs/components-button--docs) or check out the [Design System](/docs/design-system-colors--docs)!

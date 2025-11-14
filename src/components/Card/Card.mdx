@@ -1,0 +1,138 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as CardStories from './Card.stories'
+
+<Meta of={CardStories} />
+
+# Card
+
+A versatile card component for displaying content in a contained, elevated layout.
+
+## Overview
+
+The Card component provides a flexible container for grouping related content. It supports optional titles, descriptions, and custom children content with three visual variants.
+
+## Interactive Demo
+
+Try out the different props and see the Card update in real-time:
+
+<Canvas of={CardStories.Primary} />
+<Controls of={CardStories.Primary} />
+
+## Basic Usage
+
+```tsx
+import { Card } from 'react-ui-library'
+
+function App() {
+  return (
+    <Card
+      title="My Card"
+      description="This is a card description"
+    >
+      <p>Card content goes here</p>
+    </Card>
+  )
+}
+```
+
+## Variants
+
+The Card component offers three visual styles:
+
+### Default
+A clean card with a white background.
+
+<Canvas of={CardStories.Default} />
+
+### Bordered
+Adds a subtle border for better definition.
+
+<Canvas of={CardStories.Bordered} />
+
+### Elevated
+Includes a shadow for a lifted appearance.
+
+<Canvas of={CardStories.Elevated} />
+
+## Content Options
+
+Cards are flexible and can be used with different content combinations:
+
+### Title Only
+<Canvas of={CardStories.TitleOnly} />
+
+### With Description
+<Canvas of={CardStories.WithDescription} />
+
+### Children Only
+<Canvas of={CardStories.ChildrenOnly} />
+
+## Layout Examples
+
+### Multiple Cards
+Cards work great in grid layouts for feature showcases, dashboards, and more.
+
+<Canvas of={CardStories.MultipleCards} />
+
+### Rich Content
+Cards can contain any React content including lists, badges, and complex layouts.
+
+<Canvas of={CardStories.RichContent} />
+
+## Accessibility
+
+- Uses semantic HTML structure
+- Supports all standard div attributes
+- Proper heading hierarchy with `<h3>` for titles
+- Screen reader friendly content structure
+
+## Examples
+
+### Dashboard Cards
+```tsx
+<div className="grid grid-cols-3 gap-4">
+  <Card title="Total Users" variant="elevated">
+    <p className="text-3xl font-bold">1,234</p>
+  </Card>
+  <Card title="Revenue" variant="elevated">
+    <p className="text-3xl font-bold">$12,345</p>
+  </Card>
+  <Card title="Growth" variant="elevated">
+    <p className="text-3xl font-bold">+23%</p>
+  </Card>
+</div>
+```
+
+### Feature Card
+```tsx
+<Card
+  title="Premium Plan"
+  description="Everything you need for your business"
+  variant="bordered"
+>
+  <ul className="space-y-2">
+    <li>✓ Unlimited projects</li>
+    <li>✓ Priority support</li>
+    <li>✓ Advanced analytics</li>
+  </ul>
+  <Button className="mt-4">Get Started</Button>
+</Card>
+```
+
+### Image Card
+```tsx
+<Card variant="elevated">
+  <img src="/image.jpg" alt="Card" className="w-full rounded-t-lg -mt-6 -mx-6 mb-4" />
+  <h3 className="font-bold mb-2">Article Title</h3>
+  <p>Article preview text goes here...</p>
+</Card>
+```
+
+## Best Practices
+
+- Use cards to group related information
+- Maintain consistent spacing between cards in layouts
+- Choose the appropriate variant based on visual hierarchy
+- Keep card content focused and scannable
+- Use bordered variant when cards are on colored backgrounds
+- Use elevated variant to emphasize important content

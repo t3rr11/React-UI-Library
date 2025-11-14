@@ -1,0 +1,135 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as AlertStories from './Alert.stories'
+
+<Meta of={AlertStories} />
+
+# Alert
+
+A flexible alert component for displaying important messages with different severity levels.
+
+## Overview
+
+The Alert component is used to communicate important information to users. It supports five variants (default, success, info, warning, error) and can optionally include a title.
+
+## Interactive Demo
+
+Try out the different props and see the Alert update in real-time:
+
+<Canvas of={AlertStories.Primary} />
+<Controls of={AlertStories.Primary} />
+
+## Basic Usage
+
+```tsx
+import { Alert } from 'react-ui-library'
+
+function App() {
+  return (
+    <Alert variant="success" title="Success">
+      Your changes have been saved.
+    </Alert>
+  )
+}
+```
+
+## Variants
+
+The Alert component offers five visual styles for different message types:
+
+### Default
+General messages and notices.
+
+<Canvas of={AlertStories.Default} />
+
+### Success
+Positive feedback and successful operations.
+
+<Canvas of={AlertStories.Success} />
+
+### Info
+Informational messages and helpful tips.
+
+<Canvas of={AlertStories.Info} />
+
+### Warning
+Cautionary messages requiring attention.
+
+<Canvas of={AlertStories.Warning} />
+
+### Error
+Error messages and critical alerts.
+
+<Canvas of={AlertStories.Error} />
+
+## Usage Options
+
+### Without Title
+Alerts can be displayed without a title for simpler messages.
+
+<Canvas of={AlertStories.WithoutTitle} />
+
+### Long Content
+Alerts can contain longer content including multiple paragraphs and complex layouts.
+
+<Canvas of={AlertStories.LongContent} />
+
+### All Variants
+View all alert variants together:
+
+<Canvas of={AlertStories.AllVariants} />
+
+## Accessibility
+
+- Uses `role="alert"` for screen reader announcements
+- Semantic color coding with sufficient contrast ratios
+- Clear visual distinction between severity levels
+- Supports all standard div attributes
+
+## Examples
+
+### Form Validation Errors
+```tsx
+<Alert variant="error" title="Validation Error">
+  Please correct the following fields before submitting:
+  <ul className="list-disc list-inside mt-2">
+    <li>Email address is required</li>
+    <li>Password must be at least 8 characters</li>
+  </ul>
+</Alert>
+```
+
+### Success Notification
+```tsx
+<Alert variant="success" title="Profile Updated">
+  Your profile information has been successfully updated.
+</Alert>
+```
+
+### Information Banner
+```tsx
+<Alert variant="info">
+  <strong>New Feature:</strong> You can now export your data in CSV format.
+</Alert>
+```
+
+### Session Warning
+```tsx
+<Alert variant="warning" title="Session Expiring">
+  Your session will expire in 5 minutes. Please save your work.
+</Alert>
+```
+
+## Best Practices
+
+- Use appropriate variant for the message type:
+  - **Success**: Confirmations, completed actions
+  - **Info**: Helpful information, feature announcements
+  - **Warning**: Non-critical issues, expiring sessions
+  - **Error**: Failures, validation errors, critical issues
+  - **Default**: General notices
+- Keep messages concise and actionable
+- Use titles to provide context at a glance
+- Don't overuse alerts - reserve them for important messages
+- Place alerts near related content or at the top of forms
+- Dismiss non-critical alerts automatically when appropriate
+- Provide clear next steps for errors and warnings

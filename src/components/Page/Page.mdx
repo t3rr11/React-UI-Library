@@ -1,0 +1,199 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as PageStories from './Page.stories'
+
+<Meta of={PageStories} />
+
+# Page
+
+A complete page layout component that combines the Header with a main content area.
+
+## Overview
+
+The Page component provides a full-page layout structure with integrated Header component and a main content area. It handles authentication state management and provides a consistent layout foundation for your application.
+
+## Interactive Demo
+
+Try out the different props and see the Page update in real-time:
+
+<Canvas of={PageStories.Primary} />
+<Controls of={PageStories.Primary} />
+
+## Basic Usage
+
+```tsx
+import { Page } from 'react-ui-library'
+
+function App() {
+  return (
+    <Page
+      onLogin={() => console.log('Login')}
+      onLogout={() => console.log('Logout')}
+      onCreateAccount={() => console.log('Sign up')}
+    >
+      <h1>Welcome to my app</h1>
+      <p>Your content goes here</p>
+    </Page>
+  )
+}
+```
+
+## States
+
+### Logged Out
+Default state showing login and sign-up options in the header.
+
+<Canvas of={PageStories.LoggedOut} />
+
+### Logged In
+Shows user information and logout option when authenticated.
+
+<Canvas of={PageStories.LoggedIn} />
+
+## Default Content
+
+When no children are provided, the Page displays a default welcome screen with feature cards showcasing the library capabilities.
+
+## Custom Content
+
+Pass any React content as children to replace the default welcome screen:
+
+```tsx
+<Page user={user} onLogout={handleLogout}>
+  <div className="space-y-6">
+    <h1 className="text-4xl font-bold">Dashboard</h1>
+    
+    <div className="grid grid-cols-3 gap-4">
+      <Card title="Metric 1" variant="elevated">
+        <p className="text-3xl">123</p>
+      </Card>
+      <Card title="Metric 2" variant="elevated">
+        <p className="text-3xl">456</p>
+      </Card>
+      <Card title="Metric 3" variant="elevated">
+        <p className="text-3xl">789</p>
+      </Card>
+    </div>
+  </div>
+</Page>
+```
+
+## Layout Structure
+
+The Page component provides:
+- **Full viewport height**: `min-h-screen` ensures the page fills the screen
+- **Background**: Light gray background (`bg-gray-50`)
+- **Header**: Fixed header with authentication controls
+- **Main content**: Centered container with responsive padding
+- **Max width**: Content constrained to `max-w-7xl` for readability
+
+## Authentication Integration
+
+The Page component handles authentication state management by:
+1. Accepting a `user` prop (object with `name` property)
+2. Forwarding auth callbacks to the Header component
+3. Automatically updating UI based on authentication state
+
+```tsx
+function App() {
+  const [user, setUser] = useState(null)
+
+  return (
+    <Page
+      user={user}
+      onLogin={() => {
+        // Perform login
+        setUser({ name: 'John Doe' })
+      }}
+      onLogout={() => {
+        // Perform logout
+        setUser(null)
+      }}
+      onCreateAccount={() => {
+        // Handle sign up
+        console.log('Sign up flow')
+      }}
+    >
+      {user ? <Dashboard /> : <LandingPage />}
+    </Page>
+  )
+}
+```
+
+## Responsive Design
+
+The Page adapts to different screen sizes:
+- **Mobile**: `px-4` (16px) horizontal padding
+- **Tablet**: `sm:px-6` (24px) horizontal padding
+- **Desktop**: `lg:px-8` (32px) horizontal padding
+- **Vertical spacing**: `py-8` (32px) top/bottom padding
+
+## Accessibility
+
+- Semantic HTML structure with `<main>` element
+- Proper document outline with Header integration
+- Keyboard navigation support
+- Screen reader friendly content structure
+
+## Examples
+
+### Dashboard Layout
+```tsx
+<Page user={user} onLogout={handleLogout}>
+  <div className="space-y-8">
+    <h1 className="text-3xl font-bold">Dashboard</h1>
+    
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      {stats.map(stat => (
+        <Card key={stat.id} title={stat.title} variant="elevated">
+          <p className="text-2xl font-bold">{stat.value}</p>
+        </Card>
+      ))}
+    </div>
+    
+    <Card title="Recent Activity" variant="bordered">
+      <ActivityList />
+    </Card>
+  </div>
+</Page>
+```
+
+### Marketing Page
+```tsx
+<Page onLogin={handleLogin} onCreateAccount={handleSignUp}>
+  <div className="text-center space-y-12">
+    <section className="py-20">
+      <h1 className="text-6xl font-bold mb-6">
+        Build Amazing Apps
+      </h1>
+      <p className="text-xl text-gray-600 mb-8">
+        The UI library that makes development a breeze
+      </p>
+      <Button variant="primary" size="lg">
+        Get Started
+      </Button>
+    </section>
+    
+    <section className="grid grid-cols-3 gap-8">
+      <Card title="Fast" variant="elevated">
+        <p>Lightning fast development</p>
+      </Card>
+      <Card title="Beautiful" variant="elevated">
+        <p>Gorgeous designs out of the box</p>
+      </Card>
+      <Card title="Accessible" variant="elevated">
+        <p>Built with accessibility in mind</p>
+      </Card>
+    </section>
+  </div>
+</Page>
+```
+
+## Best Practices
+
+- Use Page as the root component for each route/screen
+- Provide consistent authentication handlers across all pages
+- Leverage the default content for quick prototyping
+- Use semantic HTML within children for better accessibility
+- Maintain consistent spacing patterns with Tailwind utilities
+- Consider loading states when authentication state changes
+- Use the gray background (`bg-gray-50`) to make white Cards and components stand out

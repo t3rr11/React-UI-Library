@@ -1,0 +1,147 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as HeaderStories from './Header.stories'
+
+<Meta of={HeaderStories} />
+
+# Header
+
+A responsive header component with authentication UI for managing user login/logout states.
+
+## Overview
+
+The Header component provides a consistent navigation bar for your application with built-in support for user authentication states. It displays login/signup buttons when logged out and a welcome message with logout button when logged in.
+
+## Interactive Demo
+
+Try out the different props and see the Header update in real-time:
+
+<Canvas of={HeaderStories.Primary} />
+<Controls of={HeaderStories.Primary} />
+
+## Basic Usage
+
+```tsx
+import { Header } from 'react-ui-library'
+
+function App() {
+  return (
+    <Header
+      title="My App"
+      onLogin={() => console.log('Login clicked')}
+      onCreateAccount={() => console.log('Sign up clicked')}
+    />
+  )
+}
+```
+
+## States
+
+### Logged Out
+When no user is provided, the header shows login and sign-up buttons.
+
+<Canvas of={HeaderStories.LoggedOut} />
+
+### Logged In
+When a user object is provided, the header displays a welcome message and logout button.
+
+<Canvas of={HeaderStories.LoggedIn} />
+
+## Customization
+
+### Custom Title
+```tsx
+<Header
+  title="My Awesome App"
+  user={{ name: 'John' }}
+  onLogout={handleLogout}
+/>
+```
+
+### With Authentication Handlers
+```tsx
+function App() {
+  const [user, setUser] = useState(null)
+
+  const handleLogin = () => {
+    // Your login logic
+    setUser({ name: 'Jane Doe' })
+  }
+
+  const handleLogout = () => {
+    // Your logout logic
+    setUser(null)
+  }
+
+  const handleSignUp = () => {
+    // Your sign up logic
+    console.log('Opening sign up form')
+  }
+
+  return (
+    <Header
+      title="Dashboard"
+      user={user}
+      onLogin={handleLogin}
+      onLogout={handleLogout}
+      onCreateAccount={handleSignUp}
+    />
+  )
+}
+```
+
+## Layout
+
+The Header component features:
+- **Left Side**: Application title/logo
+- **Right Side**: Authentication controls (login/logout buttons)
+- **Container**: Centered content with responsive padding
+- **Border**: Bottom border to separate from page content
+
+## Responsive Design
+
+The Header is fully responsive:
+- Mobile: Stacked layout with adjusted padding
+- Tablet: Improved spacing with `sm:px-6`
+- Desktop: Optimal spacing with `lg:px-8`
+- Max width constraint: `max-w-7xl` for large screens
+
+## Accessibility
+
+- Semantic `<header>` HTML element
+- Proper heading hierarchy with `<h1>` for title
+- Keyboard accessible buttons via Button component
+- Clear visual focus states
+- Screen reader friendly button labels
+
+## Integration with Page Component
+
+The Header is designed to work seamlessly with the Page component:
+
+```tsx
+<Page
+  user={user}
+  onLogin={handleLogin}
+  onLogout={handleLogout}
+  onCreateAccount={handleSignUp}
+>
+  <YourContent />
+</Page>
+```
+
+## Styling
+
+The Header uses a clean design with:
+- White background (`bg-white`)
+- Gray border bottom (`border-b border-gray-200`)
+- Fixed height of 64px (`h-16`)
+- Responsive horizontal padding
+- Flexbox layout for alignment
+
+## Best Practices
+
+- Always provide meaningful callback functions for authentication actions
+- Keep the title concise (typically app name or section name)
+- Use consistent authentication flow across your app
+- Consider showing user avatar in addition to name for logged-in state
+- Handle loading states during authentication actions
+- Provide proper error handling for failed authentication

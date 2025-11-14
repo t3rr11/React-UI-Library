@@ -1,0 +1,103 @@
+import { Meta, Canvas, Controls, Story } from '@storybook/addon-docs/blocks'
+import * as ButtonStories from './Button.stories'
+
+<Meta of={ButtonStories} />
+
+# Button
+
+A flexible button component with multiple variants and sizes.
+
+## Overview
+
+The Button component is a fundamental UI element that triggers actions when clicked. It supports three visual variants (primary, secondary, outline) and three sizes (small, medium, large).
+
+## Interactive Demo
+
+Try out the different props and see the Button update in real-time:
+
+<Canvas of={ButtonStories.Primary} />
+<Controls of={ButtonStories.Primary} />
+
+## Basic Usage
+
+```tsx
+import { Button } from 'react-ui-library'
+
+function App() {
+  return (
+    <Button onClick={() => alert('Clicked!')}>
+      Click me
+    </Button>
+  )
+}
+```
+
+## Variants
+
+The Button component supports three visual variants:
+
+### Primary
+The primary variant uses a bold blue background, ideal for main call-to-action buttons.
+
+<Canvas of={ButtonStories.Primary} />
+
+### Secondary
+The secondary variant uses a gray background, suitable for secondary actions.
+
+<Canvas of={ButtonStories.Secondary} />
+
+### Outline
+The outline variant has a transparent background with a border, perfect for tertiary actions.
+
+<Canvas of={ButtonStories.Outline} />
+
+## Sizes
+
+Buttons come in three sizes to fit different use cases:
+
+### Small
+<Canvas of={ButtonStories.Small} />
+
+### Medium (Default)
+<Canvas of={ButtonStories.Medium} />
+
+### Large
+<Canvas of={ButtonStories.Large} />
+
+## Accessibility
+
+- Buttons are keyboard accessible via the Tab key
+- Supports all standard HTML button attributes
+- Uses semantic `<button>` element
+- Includes proper focus states
+
+## Examples
+
+### With Icon (Example)
+```tsx
+<Button variant="primary" size="lg">
+  <span>🚀</span> Launch
+</Button>
+```
+
+### Disabled State
+```tsx
+<Button disabled>
+  Disabled Button
+</Button>
+```
+
+### Custom Styling
+```tsx
+<Button className="custom-class" style={{ borderRadius: '20px' }}>
+  Custom Styled
+</Button>
+```
+
+## Best Practices
+
+- Use primary buttons for the main action on a page
+- Use secondary buttons for less important actions
+- Use outline buttons for tertiary actions or in dense UIs
+- Avoid using multiple primary buttons in the same context
+- Keep button text concise and action-oriented

@@ -1,0 +1,113 @@
+import { Meta, Story, Canvas, Controls, Primary } from '@storybook/addon-docs/blocks'
+import { Badge } from './Badge'
+import * as BadgeStories from './Badge.stories'
+
+<Meta of={BadgeStories} />
+
+# Badge
+
+Badges are compact elements used to display status, labels, or categories. They come in different variants to communicate various states or types of information.
+
+## Interactive Demo
+
+Try adjusting the props below to see how the Badge component responds:
+
+<Canvas of={BadgeStories.Primary} />
+<Controls of={BadgeStories.Primary} />
+
+## Usage
+
+```tsx
+import { Badge } from '@your-lib/ui-library'
+
+function Example() {
+  return (
+    <div>
+      <Badge>Default</Badge>
+      <Badge variant="success">Success</Badge>
+      <Badge variant="info">Info</Badge>
+      <Badge variant="warning">Warning</Badge>
+      <Badge variant="error">Error</Badge>
+    </div>
+  )
+}
+```
+
+## Examples
+
+### Default Badge
+
+<Canvas of={BadgeStories.Default} />
+
+### Success Badge
+
+<Canvas of={BadgeStories.Success} />
+
+### Info Badge
+
+<Canvas of={BadgeStories.Info} />
+
+### Warning Badge
+
+<Canvas of={BadgeStories.Warning} />
+
+### Error Badge
+
+<Canvas of={BadgeStories.Error} />
+
+### Long Content
+
+Badges adapt to the length of their content:
+
+<Canvas of={BadgeStories.LongContent} />
+
+### All Variants
+
+<Canvas of={BadgeStories.AllVariants} />
+
+## Variants
+
+<table>
+  <thead>
+    <tr>
+      <th>Variant</th>
+      <th>Use Case</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>default</code></td>
+      <td>Neutral information or default state</td>
+    </tr>
+    <tr>
+      <td><code>success</code></td>
+      <td>Successful operations, confirmations, or positive states</td>
+    </tr>
+    <tr>
+      <td><code>info</code></td>
+      <td>Informational content or neutral notifications</td>
+    </tr>
+    <tr>
+      <td><code>warning</code></td>
+      <td>Warnings or items requiring attention</td>
+    </tr>
+    <tr>
+      <td><code>error</code></td>
+      <td>Errors, failures, or critical items</td>
+    </tr>
+  </tbody>
+</table>
+
+## Best Practices
+
+- **Keep it concise**: Badge labels should be short and descriptive
+- **Use appropriate variants**: Choose variants that match the semantic meaning of the content
+- **Consistent usage**: Use the same variant for similar types of information across your app
+- **Don't overuse**: Too many badges can create visual clutter
+- **Readable content**: Ensure text is legible against the background color
+
+## Accessibility
+
+- Badges should have meaningful text content
+- Consider adding `aria-label` for icon-only badges
+- Don't rely solely on color to convey information
